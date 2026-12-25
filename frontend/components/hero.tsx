@@ -20,22 +20,50 @@ const steps = [
   },
 ]
 
+const example = [
+  { name: "Malaria", chance: 62 },
+  { name: "Typhoid", chance: 21 },
+  { name: "Flu", chance: 11 },
+  { name: "Something else", chance: 6 },
+]
+
+function ExampleResult() {
+  return (
+    <figure className="rounded-2xl bg-[#063b36] p-7 text-white sm:p-9">
+      <figcaption className="text-white/75">Example result: fever, chills and headache for two days</figcaption>
+      <ul className="mt-7 space-y-5">
+        {example.map((condition, index) => (
+          <li key={condition.name}>
+            <div className="flex items-baseline justify-between">
+              <span className={index === 0 ? "text-3xl font-bold" : "text-lg"}>{condition.name}</span>
+              <span className={`tabular-nums ${index === 0 ? "text-3xl font-bold" : "text-lg"}`}>{condition.chance}%</span>
+            </div>
+            <div className="mt-2 h-2 rounded-full bg-white/15" aria-hidden>
+              <div
+                className={`h-full rounded-full ${index === 0 ? "bg-[#ffb86b]" : "bg-white/60"}`}
+                style={{ width: `${condition.chance}%` }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 rounded-lg bg-[#ffb86b] px-4 py-3 font-semibold text-[#063b36]">Get a malaria test today</p>
+    </figure>
+  )
+}
+
 export function Hero() {
   return (
     <>
-      <section className="mx-auto max-w-6xl px-6 pb-24 pt-20 sm:pt-28">
-        <span className="label-eyebrow inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-          AI symptom checker
-        </span>
-
-        <h1 className="mt-8 max-w-4xl text-5xl font-bold leading-[1.03] sm:text-6xl md:text-7xl">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:pb-28 lg:pt-20">
+        <div>
+        <h1 className="text-6xl font-bold leading-[0.98] tracking-tight sm:text-7xl">
           From symptoms<br />to clarity.
         </h1>
 
         <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-          Answer twelve short questions. Soma returns a probability distribution
-          over likely conditions with a triage recommendation — in under two minutes.
+          Answer twelve short questions. Soma shows how likely each condition is and
+          what to do next, in under two minutes. It does not replace a doctor.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-3">
@@ -49,6 +77,8 @@ export function Hero() {
             <Link href="/about">How it works</Link>
           </Button>
         </div>
+        </div>
+        <ExampleResult />
       </section>
 
       <section className="border-t border-border">
